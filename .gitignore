@@ -1,0 +1,27 @@
+# Build directory
+build/
+tmp/
+
+# Claude
+.claude
+CLAUDE.md
+docs
+
+# SQLite data files and the files SQLite creates beside them
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# Editor and IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.kdev4/
+*.kdev4
+CMakeLists.txt.user*
+compile_commands.json
+.cache/
+.clangd/
