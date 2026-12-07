@@ -30,14 +30,14 @@ namespace {
 const int idRole = Qt::UserRole;   // the template's or the session's id
 
 QAction *createAction(QObject *parent, const char *objectName, const QString &text,
-                      QIcon::ThemeIcon icon)
+                      const QIcon &icon)
 {
-    QAction *action = new QAction(themeIcon(icon), text, parent);
+    QAction *action = new QAction(icon, text, parent);
     action->setObjectName(QLatin1String(objectName));
     return action;
 }
 
-// A button of a bar: the action's icon, or its text when the theme has no icon.
+// A button of a bar: the action's icon, or its text when the action has no icon.
 QToolButton *createBarButton(QWidget *parent, QAction *action)
 {
     QToolButton *button = new QToolButton(parent);
@@ -59,17 +59,17 @@ TemplatesWindow::TemplatesWindow(QSqlDatabase db, const core::WallClock &wallClo
     , m_deleteAllButton(new QPushButton(QStringLiteral("Delete all"), this))
     , m_errorLabel(new ErrorLabel(this))
     , m_newSessionAction(createAction(this, "newSessionAction", QStringLiteral("New session"),
-                                      QIcon::ThemeIcon::MediaPlaybackStart))
+                                      themeIcon(QIcon::ThemeIcon::MediaPlaybackStart)))
     , m_newTemplateAction(createAction(this, "newTemplateAction", QStringLiteral("New template"),
-                                       QIcon::ThemeIcon::ListAdd))
+                                       greenPlusIcon()))
     , m_editTemplateAction(createAction(this, "editTemplateAction", QStringLiteral("Edit"),
-                                        QIcon::ThemeIcon::DocumentProperties))
+                                        themeIcon(QIcon::ThemeIcon::DocumentProperties)))
     , m_deleteTemplateAction(createAction(this, "deleteTemplateAction", QStringLiteral("Delete"),
-                                          QIcon::ThemeIcon::EditDelete))
+                                          trashIcon()))
     , m_useSessionAction(createAction(this, "useSessionAction", QStringLiteral("Use"),
-                                      QIcon::ThemeIcon::MediaPlaybackStart))
+                                      themeIcon(QIcon::ThemeIcon::MediaPlaybackStart)))
     , m_deleteSessionAction(createAction(this, "deleteSessionAction", QStringLiteral("Delete"),
-                                         QIcon::ThemeIcon::EditDelete))
+                                         trashIcon()))
 {
     setWindowTitle(QStringLiteral("Templates and sessions"));
 

@@ -150,6 +150,7 @@ private slots:
     void deleteAllAsksFirst();
     void doubleClickOpensTheSessionView();
     void newTemplateEmptiesTheSearchField();
+    void newTemplateAndDeleteShowIcons();
 };
 
 // The templates and sessions of tst_sessions templatesByUse.
@@ -747,6 +748,40 @@ void TstTemplatesWindow::newTemplateEmptiesTheSearchField()
         QVERIFY(editor != nullptr);
         QCOMPARE(editor->findChild<QLineEdit *>(QStringLiteral("nameField"))->text(),
                  QStringLiteral("Fresh"));
+    }
+    closeDatabase(connection);
+}
+
+// The icons of New template and Delete are the project's own: the drawn plus and the
+// compiled-in SVG file. Offscreen there is no icon theme, so they can come only from these.
+void TstTemplatesWindow::newTemplateAndDeleteShowIcons()
+{
+    const QString connection = QStringLiteral("icons");
+    {
+        QSqlDatabase db = openMigrated(connection);
+        QVERIFY(db.isOpen());
+        TestWallClock clock;
+
+        TemplatesWindow window(db, clock, nullptr);
+        const QList<QToolButton *> buttons =
+            window.findChildren<QToolButton *>(Qt::FindDirectChildrenOnly);
+
+        for (const char *name : {"newTemplateAction", "deleteTemplateAction",
+                                 "deleteSessionAction"}) {
+            QAction *iconAction = action(window, name);
+            QVERIFY2(iconAction != nullptr, name);
+            QVERIFY2(!iconAction->icon().isNull(), name);
+            QVERIFY2(!iconAction->icon().pixmap(16, 16).isNull(), name);
+
+            const QToolButton *barButton = nullptr;
+            for (const QToolButton *button : buttons) {
+                if (button->defaultAction() == iconAction) {
+                    barButton = button;
+                }
+            }
+            QVERIFY2(barButton != nullptr, name);
+            QCOMPARE(barButton->toolButtonStyle(), Qt::ToolButtonIconOnly);
+        }
     }
     closeDatabase(connection);
 }

@@ -27,6 +27,8 @@ public:
 
     qint64 createdId() const;   // after accepted()
 
+    QSize sizeHint() const override;
+
 private:
     void createClicked();
 

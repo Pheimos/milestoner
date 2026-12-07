@@ -60,6 +60,13 @@ qint64 NameDialog::createdId() const
     return m_createdId;
 }
 
+// The window is wider than its content needs, so that the title bar shows the whole title.
+QSize NameDialog::sizeHint() const
+{
+    const int extraWidth = 50;   // pixels
+    return QDialog::sizeHint() + QSize(extraWidth, 0);
+}
+
 void NameDialog::createClicked()
 {
     const storage::WriteResult result = m_create(m_nameField->text());

@@ -7,6 +7,7 @@
 
 #include <QIcon>
 #include <QLabel>
+#include <QLayout>
 #include <QLineEdit>
 #include <QPushButton>
 #include <QSignalSpy>
@@ -54,6 +55,7 @@ private slots:
     void refusedNamesKeepTheWindowOpen();
     void cancelAndEscapeStoreNothing();
     void newSession();
+    void windowIsWiderThanItsLayout();
 };
 
 // C1: a confirmation is answered inside QMessageBox::exec().
@@ -322,6 +324,19 @@ void TstNameDialog::newSession()
         }
     }
     closeDatabase(connection);
+}
+
+// The window is 50 pixels wider than its layout needs, so that the title bar shows the
+// whole title.
+void TstNameDialog::windowIsWiderThanItsLayout()
+{
+    NameDialog dialog(QStringLiteral("New template"), QString(), QStringLiteral("Template name"),
+                      [](const QString &) { return WriteResult{WriteStatus::Failed, 0}; },
+                      nullptr);
+    dialog.show();
+    QVERIFY(QTest::qWaitForWindowExposed(&dialog));
+
+    QCOMPARE(dialog.width(), dialog.layout()->totalSizeHint().width() + 50);
 }
 
 QTEST_MAIN(TstNameDialog)

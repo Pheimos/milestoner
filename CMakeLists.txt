@@ -6,7 +6,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Sql DBus Test)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Sql DBus Svg Test)
 qt_standard_project_setup(REQUIRES 6.8)
 
 # Core: plain logic. No Widgets, no SQL.
@@ -66,6 +66,14 @@ target_include_directories(milestoner_ui PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(milestoner_ui PUBLIC
     milestoner_core milestoner_storage Qt6::Widgets Qt6::DBus)
 target_compile_options(milestoner_ui PRIVATE -Wall -Wextra -Wpedantic)
+
+# The project's icon files, compiled in as resources. SVG files are read at run time by
+# Qt's SVG icon engine plugin; no target links the Qt SVG library.
+qt_add_resources(milestoner_ui "icons"
+    PREFIX "/"
+    FILES
+        resources/icons/trash-svgrepo-com.svg
+)
 
 # The application: the composition root only.
 add_executable(milestoner src/main.cpp)
