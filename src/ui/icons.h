@@ -10,8 +10,8 @@ namespace milestoner::ui {
 // The icon of the desktop's icon theme when it has one, otherwise a null icon.
 QIcon themeIcon(QIcon::ThemeIcon icon);
 
-// The project's own icon: a green plus, drawn in code.
-QIcon greenPlusIcon();
+// The project's own icon: a white plus, drawn in code.
+QIcon plusIcon();
 
 // The trash bin of the Delete buttons, from the compiled-in SVG file. Null when Qt
 // cannot read SVG files, so that the button shows its text.

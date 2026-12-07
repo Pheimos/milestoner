@@ -5,8 +5,6 @@
 #include <QPixmap>
 #include <QToolButton>
 
-#include <algorithm>
-
 namespace milestoner::ui {
 
 QIcon themeIcon(QIcon::ThemeIcon icon)
@@ -17,24 +15,23 @@ QIcon themeIcon(QIcon::ThemeIcon icon)
     return QIcon::fromTheme(icon);
 }
 
-QIcon greenPlusIcon()
+QIcon plusIcon()
 {
-    const QColor green(QStringLiteral("#26a269"));
     QIcon icon;
     for (const int size : {16, 22, 24, 32, 48, 64}) {
         QPixmap pixmap(size, size);
         pixmap.fill(Qt::transparent);
 
-        // Two centred bars: an eighth of the size free on each side, a fifth of it thick.
-        const qreal margin = size / 8.0;
-        const qreal length = size - 2 * margin;
-        const qreal thickness = std::max(size / 5.0, 2.0);
+        // Two centred bars, 60% of the size long and a tenth of it thick.
+        const qreal length = size * 0.6;
+        const qreal thickness = size / 10.0;
+        const qreal margin = (size - length) / 2.0;
         const qreal offset = (size - thickness) / 2.0;
 
         QPainter painter(&pixmap);
         painter.setRenderHint(QPainter::Antialiasing);
         painter.setPen(Qt::NoPen);
-        painter.setBrush(green);
+        painter.setBrush(Qt::white);
         painter.drawRect(QRectF(margin, offset, length, thickness));
         painter.drawRect(QRectF(offset, margin, thickness, length));
         painter.end();

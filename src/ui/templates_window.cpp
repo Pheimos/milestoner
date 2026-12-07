@@ -61,7 +61,7 @@ TemplatesWindow::TemplatesWindow(QSqlDatabase db, const core::WallClock &wallClo
     , m_newSessionAction(createAction(this, "newSessionAction", QStringLiteral("New session"),
                                       themeIcon(QIcon::ThemeIcon::MediaPlaybackStart)))
     , m_newTemplateAction(createAction(this, "newTemplateAction", QStringLiteral("New template"),
-                                       greenPlusIcon()))
+                                       plusIcon()))
     , m_editTemplateAction(createAction(this, "editTemplateAction", QStringLiteral("Edit"),
                                         themeIcon(QIcon::ThemeIcon::DocumentProperties)))
     , m_deleteTemplateAction(createAction(this, "deleteTemplateAction", QStringLiteral("Delete"),
